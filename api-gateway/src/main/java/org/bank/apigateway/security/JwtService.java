@@ -4,53 +4,96 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
-import java.util.Date;
-import java.util.function.Function;
 
 @Service
-@RequiredArgsConstructor
 public class JwtService {
 
-    private final JwtProperties jwtProperties;
+    private final SecretKey signingKey;
+
+    public JwtService(JwtProperties properties) {
+        String secret = properties.getSecret();
+
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalStateException(
+                    "JWT secret must be configured"
+            );
+        }
+
+        try {
+            byte[] key = Decoders.BASE64.decode(secret);
+            this.signingKey = Keys.hmacShaKeyFor(key);
+        } catch (RuntimeException exception) {
+            throw new IllegalStateException(
+                    "Invalid JWT signing key configuration",
+                    exception
+            );
+        }
+    }
 
     public Claims extractAllClaims(String token) {
+
         return Jwts.parser()
-                .verifyWith(getSigningKey())
+                .verifyWith(signingKey)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
     }
 
-    public Long extractUserId(String token) {
-        return extractClaim(token, c -> c.get("userId", Long.class));
-    }
+    public GatewayUserPrincipal extractPrincipal(String token) {
 
-    public String extractRole(String token) {
-        return extractClaim(token, c -> c.get("role", String.class));
-    }
+        Claims claims = extractAllClaims(token);
 
-    public String extractUsername(String token) {
-        return extractClaim(token, Claims::getSubject);
-    }
+        String username = claims.getSubject();
 
-    public Date extractExpiration(String token) {
-        return extractClaim(token, Claims::getExpiration);
-    }
+        Object rawUserId = claims.get("userId");
 
-    public <T> T extractClaim(String token, Function<Claims, T> resolver) {
-        return resolver.apply(extractAllClaims(token));
-    }
+        String role = claims.get("role", String.class);
 
-    public boolean isTokenExpired(String token) {
-        return extractExpiration(token).before(new Date());
-    }
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException(
+                    "JWT subject is missing"
+            );
+        }
 
-    private SecretKey getSigningKey() {
-        byte[] key = Decoders.BASE64.decode(jwtProperties.getSecret());
-        return Keys.hmacShaKeyFor(key);
+        if (claims.getExpiration() == null) {
+            throw new IllegalArgumentException(
+                    "JWT expiration is missing"
+            );
+        }
+
+        if (rawUserId == null) {
+            throw new IllegalArgumentException(
+                    "JWT userId is missing"
+            );
+        }
+
+        Long userId;
+
+        if (rawUserId instanceof Number number) {
+            userId = number.longValue();
+        } else {
+            userId = Long.parseLong(rawUserId.toString());
+        }
+
+        if (userId <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid JWT userId"
+            );
+        }
+
+        if (role == null || role.isBlank()) {
+            throw new IllegalArgumentException(
+                    "JWT role is missing"
+            );
+        }
+
+        return new GatewayUserPrincipal(
+                userId,
+                username,
+                role
+        );
     }
 }

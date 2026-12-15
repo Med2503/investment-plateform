@@ -54,6 +54,8 @@ public class JwtService {
         return resolver.apply(claims);
     }
 
+
+
     public Claims extractAllClaims(String token) {
         try {
             return Jwts.parser()
@@ -66,6 +68,7 @@ public class JwtService {
         }
 
     }
+
 
     public boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());

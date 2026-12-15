@@ -2,31 +2,7 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
-      <profile name="Annotation profile for fraud-service" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/3.5.16/spring-boot-configuration-processor-3.5.16.jar" />
-        </processorPath>
-        <module name="fraud-service" />
-        <module name="account-service" />
-        <module name="notification-service" />
-      </profile>
-      <profile name="Annotation profile for risk-service" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
-        </processorPath>
-        <module name="api-gateway" />
-        <module name="auth-service" />
-        <module name="audit-service" />
-        <module name="risk-service" />
-      </profile>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Annotation profile for customer-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -41,20 +17,37 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="reporting-service" />
         <module name="discovery-service" />
       </profile>
-      <profile name="Annotation profile for market-data-service" enabled="true">
+      <profile name="Annotation profile for notification-service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/3.5.16/spring-boot-configuration-processor-3.5.16.jar" />
+        </processorPath>
+        <module name="fraud-service" />
+        <module name="account-service" />
+        <module name="notification-service" />
+      </profile>
+      <profile name="Annotation profile for transfer-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
         </processorPath>
-        <module name="shared-events" />
         <module name="market-data-service" />
+        <module name="auth-service" />
+        <module name="audit-service" />
+        <module name="api-gateway" />
+        <module name="shared-events" />
         <module name="trading-service" />
-        <module name="portfolio-service" />
+        <module name="risk-service" />
         <module name="transfer-service" />
+        <module name="portfolio-service" />
       </profile>
     </annotationProcessing>
   </component>
@@ -70,6 +63,7 @@
       <module name="market-data-service" options="-parameters" />
       <module name="notification-service" options="-parameters" />
       <module name="portfolio-service" options="-parameters" />
+      <module name="reporting-service" options="-parameters" />
       <module name="risk-service" options="-parameters" />
       <module name="shared-events" options="-parameters" />
       <module name="trading-service" options="-parameters" />
