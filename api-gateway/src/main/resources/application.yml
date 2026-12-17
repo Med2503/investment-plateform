@@ -55,6 +55,18 @@ spring:
                 redis-rate-limiter.burstCapacity: 20
                 deny-empty-key: true
 
+        - id: account-service
+          uri: lb://ACCOUNT-SERVICE
+          predicates:
+            - Path=/api/v1/accounts/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                key-resolver: "#{@userKeyResolver}"
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                deny-empty-key: true
+
       discovery:
         locator:
           enabled: false
