@@ -6,9 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="d42383c1-e10e-4215-bf58-351979d40949" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrastructure/postgres/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructure/postgres/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/transfer-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/transfer-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/transfer-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/transfer-service/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,6 +94,9 @@
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\kaist\Downloads\investment-plateform" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\investment-plateform\customer-service\src\test\resources" />
     </key>
   </component>
   <component name="SharedIndexes">
